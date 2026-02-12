@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { useCart } from '@/features/cart/hooks/use-cart';
 import type { Product } from '../types';
 import { Button } from '@/components/ui/button';
-// Removed Handbag, Check imports
 
 type Props = {
   product: Product;
@@ -16,9 +15,12 @@ export default function ProductItem({ product }: Props) {
   const handleAddToCart = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
+
+    if (isAdded) return;
+
     addToCart(product);
     setIsAdded(true);
-    setTimeout(() => setIsAdded(false), 2000);
+    setTimeout(() => setIsAdded(false), 1000);
   };
 
   return (
@@ -39,12 +41,11 @@ export default function ProductItem({ product }: Props) {
           <p className='font-medium text-sm text-black'>
             {product.price.toLocaleString()}원
           </p>
-          {/* Button moved here */}
           <Button
             onClick={handleAddToCart}
-            disabled={isAdded}
-            size="xs"
-            className="mt-2 rounded-full px-3 uppercase self-start disabled:text-black disabled:opacity-100 disabled:bg-gray-300"
+            aria-disabled={isAdded}
+            size='xs'
+            className={`mt-2 rounded-full px-3 uppercase self-start  ${isAdded && 'text-black bg-gray-300 focus:bg-gray-300'}`}
           >
             {isAdded ? '담김!' : '담기'}
           </Button>
