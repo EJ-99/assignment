@@ -1,6 +1,6 @@
 import MobileContainer from '@/components/layout/mobile_container';
 import RootLayout from '@/components/layout/root_layout';
-import Loading from '@/components/Loading';
+import Loading from '@/components/loading';
 import { createBrowserRouter } from 'react-router-dom';
 
 export const router = createBrowserRouter([

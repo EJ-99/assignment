@@ -1,5 +1,5 @@
 import { Outlet, ScrollRestoration, useNavigation } from 'react-router-dom';
-import Loading from '../Loading';
+import Loading from '../loading';
 import MobileContainer from './mobile_container';
 
 export default function RootLayout() {
