@@ -1,5 +1,5 @@
 import { renderHook, waitFor } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, type Mock } from 'vitest';
 import { useProductList } from './use-product-list';
 import { getProducts } from '../api/get-products';
 import type { Product } from '../types';
@@ -30,7 +30,7 @@ const MOCK_RESPONSE = {
 
 describe('useProductList', () => {
   it('초기 상태를 올바르게 반환해야 합니다.', () => {
-    (getProducts as vi.Mock).mockResolvedValue(MOCK_RESPONSE);
+    (getProducts as Mock).mockResolvedValue(MOCK_RESPONSE);
     const { result } = renderHook(() => useProductList());
 
     expect(result.current.products).toEqual([]);
@@ -39,7 +39,7 @@ describe('useProductList', () => {
   });
 
   it('데이터를 성공적으로 가져와 상태를 업데이트해야 합니다.', async () => {
-    (getProducts as vi.Mock).mockResolvedValue(MOCK_RESPONSE);
+    (getProducts as Mock).mockResolvedValue(MOCK_RESPONSE);
 
     const { result } = renderHook(() => useProductList());
 
@@ -56,7 +56,7 @@ describe('useProductList', () => {
       .spyOn(console, 'error')
       .mockImplementation(() => {});
     const MOCK_ERROR = new Error('Failed to fetch');
-    (getProducts as vi.Mock).mockRejectedValue(MOCK_ERROR);
+    (getProducts as Mock).mockRejectedValue(MOCK_ERROR);
 
     const { result } = renderHook(() => useProductList());
 
