@@ -29,13 +29,17 @@ const MOCK_RESPONSE = {
 };
 
 describe('useProductList', () => {
-  it('초기 상태를 올바르게 반환해야 합니다.', () => {
+  it('초기 상태를 올바르게 반환해야 합니다.', async () => {
     (getProducts as Mock).mockResolvedValue(MOCK_RESPONSE);
     const { result } = renderHook(() => useProductList());
 
     expect(result.current.products).toEqual([]);
     expect(result.current.totalCount).toBe(0);
     expect(result.current.isLoading).toBe(true);
+
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false);
+    });
   });
 
   it('데이터를 성공적으로 가져와 상태를 업데이트해야 합니다.', async () => {
