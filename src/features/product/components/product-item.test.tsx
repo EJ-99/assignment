@@ -96,4 +96,23 @@ describe('ProductItem', () => {
 
     expect(screen.queryByText('Detail Page')).not.toBeInTheDocument();
   });
+
+  it('구매 버튼을 클릭하면 /order 페이지로 이동해야 합니다.', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path='/' element={<ProductItem product={MOCK_PRODUCT} />} />
+          <Route path='/order' element={<div>Order Page</div>} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const buyButton = screen.getByRole('button', { name: '구매' });
+
+    act(() => {
+      fireEvent.click(buyButton);
+    });
+
+    expect(screen.getByText('Order Page')).toBeInTheDocument();
+  });
 });

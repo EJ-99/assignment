@@ -47,3 +47,16 @@
 - 컴포넌트 테스트: 사용자 인터랙션(클릭, 입력, 텍스트 확인) 위주로 검증한다.
 - 단위 테스트: `hooks`, `utils`, `api` 함수는 입출력 값을 검증한다.
 - Mocking: API 호출은 실제 네트워크를 사용하지 않고 `vi.mock` 등을 사용하여 Mocking 처리한다.
+
+# 스토리북 (UI 시각화 및 문서화)
+
+- 목적: UI 컴포넌트의 독립적인 개발, 시각적 테스트 및 살아있는 문서(Living Documentation) 구축.
+- 파일 위치: 테스트 파일과 마찬가지로 대상 컴포넌트 바로 옆에 위치시킨다. (Co-location)
+  - 예: `src/features/product/components/ProductItem.tsx` 옆에 `ProductItem.stories.tsx` 생성
+
+## 스토리 작성 원칙
+
+- 작성 대상: `src/components/ui`의 공통 UI 컴포넌트와 `features` 내부의 주요 UI 컴포넌트.
+- 다양한 상태 구현: 컴포넌트가 가질 수 있는 모든 상태(기본, 로딩 중, 비활성화, 에러, 장바구니에 담긴 상태 등)를 각각의 스토리로 분리하여 시각적으로 확인할 수 있게 한다.
+- Args 활용: 스토리북 패널(Controls)에서 Props를 직접 조작하며 UI 변화를 테스트할 수 있도록 args를 적극 활용한다.
+- 환경 동기화: Tailwind CSS 설정과 라우터(Router) 등의 환경이 스토리북 내에서도 실제 앱과 동일하게 동작하도록 설정(preview.ts)을 유지한다.
