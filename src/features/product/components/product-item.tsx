@@ -1,35 +1,13 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { useCart } from '@/features/cart/hooks/use-cart';
+import { Link } from 'react-router-dom';
 import type { Product } from '../types';
-import { Button } from '@/components/ui/button';
+import AddToCartButton from './add-to-cart-button';
+import BuyNowButton from './buy-now-button';
 
 type Props = {
   product: Product;
 };
 
 export default function ProductItem({ product }: Props) {
-  const { addToCart } = useCart();
-  const [isAdded, setIsAdded] = useState(false);
-  const navigate = useNavigate();
-
-  const handleAddToCart = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (isAdded) return;
-
-    addToCart(product);
-    setIsAdded(true);
-    setTimeout(() => setIsAdded(false), 1000);
-  };
-
-  const handleBuyNow = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
-    navigate('/order');
-  };
-
   return (
     <Link to={`/product/${product.id}`} className='block'>
       <div className='overflow-clip rounded-2xl border border-solid border-gray-soft bg-white'>
@@ -49,21 +27,8 @@ export default function ProductItem({ product }: Props) {
             {product.price.toLocaleString()}원
           </p>
           <div className='mt-2 flex gap-2'>
-            <Button
-              onClick={handleAddToCart}
-              aria-disabled={isAdded}
-              size='xs'
-              className={`rounded-full px-3 uppercase  ${isAdded ? 'text-black bg-gray-300 focus:bg-gray-300' : ''}`}
-            >
-              {isAdded ? '담김!' : '담기'}
-            </Button>
-            <Button
-              onClick={handleBuyNow}
-              size='xs'
-              className='rounded-full bg-point px-3 text-black hover:bg-point/80'
-            >
-              구매
-            </Button>
+            <AddToCartButton product={product} />
+            <BuyNowButton product={product} />
           </div>
         </div>
       </div>
