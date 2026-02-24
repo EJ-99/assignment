@@ -2,26 +2,9 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, type Mock } from 'vitest';
 import { useProductList } from './use-product-list';
 import { getProducts } from '../api/get-products';
-import type { Product } from '../types';
+import { MOCK_PRODUCTS } from '@/tests/test-helper';
 
 vi.mock('../api/get-products');
-
-const MOCK_PRODUCTS: Product[] = [
-  {
-    id: '1',
-    name: 'Product 1',
-    brand: 'Brand 1',
-    price: 100,
-    imageUrl: '',
-  },
-  {
-    id: '2',
-    name: 'Product 2',
-    brand: 'Brand 2',
-    price: 200,
-    imageUrl: '',
-  },
-];
 
 const MOCK_RESPONSE = {
   products: MOCK_PRODUCTS,
