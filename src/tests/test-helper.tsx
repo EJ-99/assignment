@@ -1,6 +1,11 @@
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import type { Product } from '@/features/product/types';
+import type { Card } from '@/features/order/types';
+
+export const renderWithRouter = (ui: React.ReactElement) => {
+  return render(<MemoryRouter>{ui}</MemoryRouter>);
+};
 
 export const MOCK_PRODUCT: Product = {
   id: '1',
@@ -21,6 +26,17 @@ export const MOCK_PRODUCTS: Product[] = [
   },
 ];
 
-export const renderWithRouter = (ui: React.ReactElement) => {
-  return render(<MemoryRouter>{ui}</MemoryRouter>);
-};
+export const MOCK_CARDS: Omit<Card, 'securityCode' | 'password'>[] = [
+  {
+    id: '1',
+    cardNumber: '1111111111111111',
+    owner: 'OWNER1 NAME',
+    expirationDate: '01/26',
+  },
+  {
+    id: '2',
+    cardNumber: '2222222222222222',
+    owner: 'OWNER2 NAME',
+    expirationDate: '02/27',
+  },
+];
