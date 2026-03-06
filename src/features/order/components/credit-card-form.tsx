@@ -8,6 +8,9 @@ import OwnerInput from './owner-input';
 import SecurityCodeInput from './security-code-input';
 import PasswordInput from './password-input';
 import { Button } from '@/components/ui/button';
+import { useCreateCard } from '../hooks/use-create-card';
+import Loading from '@/components/loading';
+import { useNavigate } from 'react-router';
 
 export default function CreditCardForm() {
   const form = useForm<CardFormValues>({
@@ -24,9 +27,26 @@ export default function CreditCardForm() {
   });
 
   const { isValid } = form.formState;
+  const navigate = useNavigate();
+  const { isLoading, mutate } = useCreateCard({
+    onSuccess: () => {
+      navigate('/order');
+    },
+    onError: (err: Error) => {
+      console.error(err);
+    },
+  });
 
-  const onSubmit = (data: CardFormValues) => {
-    console.log(data);
+  const onSubmit = async (data: CardFormValues) => {
+    const newCard = {
+      cardNumber: data.cardNumber,
+      expirationDate: [data.expiryMonth, data.expiryYear].join('/'),
+      owner: data.owner,
+      securityCode: data.securityCode,
+      password: data.password,
+    };
+
+    await mutate(newCard);
   };
 
   return (
@@ -49,12 +69,14 @@ export default function CreditCardForm() {
               variant='pill'
               size='full'
               className='bg-black text-white'
+              disabled={isLoading}
             >
               작성 완료
             </Button>
           )}
         </form>
       </FormProvider>
+      {isLoading && <Loading />}
     </>
   );
 }

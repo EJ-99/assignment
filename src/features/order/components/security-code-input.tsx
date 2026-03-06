@@ -54,7 +54,7 @@ export default function SecurityCodeInput() {
                 <PopoverContent
                   align='center'
                   side='right'
-                  className='sm:text-xs text-[11px] text-center w-44 break-keep leading-relaxed sm:py-3 sm:px-4 p-2'
+                  className='sm:text-xs text-[11px] text-center w-44 break-keep leading-relaxed p-2'
                 >
                   카드 뒷면에 적힌 <br /> 숫자 3자리를 입력해주세요.
                 </PopoverContent>

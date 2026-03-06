@@ -1,4 +1,4 @@
-import { MOCK_CARDS, type Card } from '../types';
+import { type Card } from '../types';
 
 export type getCardsResponse = {
   cards: Omit<Card, 'securityCode' | 'password'>[];
@@ -7,8 +7,10 @@ export type getCardsResponse = {
 export async function getCards(): Promise<getCardsResponse> {
   return new Promise((resolve) => {
     setTimeout(() => {
+      const cards = JSON.parse(localStorage.getItem('mock_cards') || '[]');
+
       resolve({
-        cards: MOCK_CARDS,
+        cards,
       });
     }, 500);
   });
