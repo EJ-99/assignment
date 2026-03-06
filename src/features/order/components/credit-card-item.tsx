@@ -3,7 +3,7 @@ import type { Card } from '../types';
 
 type Props = Omit<Card, 'securityCode' | 'password'>;
 
-export default function CardItem({
+export default function CreditCardItem({
   cardNumber = '',
   owner = '',
   expirationDate = '',

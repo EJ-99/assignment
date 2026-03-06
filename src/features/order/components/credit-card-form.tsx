@@ -1,16 +1,17 @@
+import { useNavigate } from 'react-router';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FormProvider, useForm } from 'react-hook-form';
 import { cardFormSchema, type CardFormValues } from '../schema';
+import { useCreateCard } from '../hooks/use-create-card';
 import { FieldGroup } from '@/components/ui/field';
+import { Button } from '@/components/ui/button';
+import Loading from '@/components/loading';
+import CreditCardPreview from './credit-card-preview';
 import CardNumberInput from './card-number-input';
 import ExpiraionDateInput from './expiration-date-input';
 import OwnerInput from './owner-input';
 import SecurityCodeInput from './security-code-input';
 import PasswordInput from './password-input';
-import { Button } from '@/components/ui/button';
-import { useCreateCard } from '../hooks/use-create-card';
-import Loading from '@/components/loading';
-import { useNavigate } from 'react-router';
 
 export default function CreditCardForm() {
   const form = useForm<CardFormValues>({
@@ -27,6 +28,7 @@ export default function CreditCardForm() {
   });
 
   const { isValid } = form.formState;
+
   const navigate = useNavigate();
   const { isLoading, mutate } = useCreateCard({
     onSuccess: () => {
@@ -54,8 +56,9 @@ export default function CreditCardForm() {
       <FormProvider {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className='flex flex-col gap-10'
+          className='pt-5 pb-10 flex flex-col items-center gap-10'
         >
+          <CreditCardPreview />
           <FieldGroup>
             <CardNumberInput />
             <ExpiraionDateInput />
