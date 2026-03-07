@@ -1,10 +1,16 @@
-import { useContext } from 'react';
-import { CartContext } from '../contexts/cart-context';
+import { useCartStore } from '../store/cart-store';
 
 export function useCart() {
-  const context = useContext(CartContext);
-  if (context === undefined) {
-    throw new Error('useCart must be used within a CartProvider');
-  }
-  return context;
+  const cartItems = useCartStore((state) => state.cartItems);
+  const addToCart = useCartStore((state) => state.addToCart);
+  const clearCart = useCartStore((state) => state.clearCart);
+
+  const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
+
+  return {
+    cartItems,
+    addToCart,
+    clearCart,
+    cartCount,
+  };
 }

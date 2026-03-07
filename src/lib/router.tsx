@@ -1,4 +1,4 @@
-import MobileContainer from '@/components/layout/mobile_container';
+import MobileContainer from '@/components/layout/mobile-container';
 import RootLayout from '@/components/layout/root_layout';
 import Loading from '@/components/loading';
 import { createBrowserRouter } from 'react-router-dom';
