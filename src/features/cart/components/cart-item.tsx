@@ -23,7 +23,7 @@ export default function CartItem({ cartItem }: Props) {
     <div className='w-full flex gap-13'>
       <img
         alt={cartItem.name}
-        className='aspect-square w-35 rounded-3xl'
+        className='aspect-square w-35 rounded-3xl object-cover'
         src={cartItem.imageUrl}
       />
       <div className='flex flex-col justify-center gap-6'>

@@ -5,7 +5,7 @@ export const calculatePrices = (cartItems: CartItem[]) => {
     (acc, item) => acc + item.price * item.quantity,
     0,
   );
-  const shippingFee = itemTotal >= 100000 ? 0 : 3000;
+  const shippingFee = itemTotal >= 100000 || itemTotal === 0 ? 0 : 3000;
 
   return {
     itemTotal,

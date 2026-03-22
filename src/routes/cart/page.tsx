@@ -1,17 +1,13 @@
+import { useNavigate } from 'react-router';
 import Header from '@/components/layout/header';
-import CartList from '@/features/cart/components/cart-list';
-import CartSummary from '@/features/cart/components/cart-summary';
-import CartTitle from '@/features/cart/components/cart-title';
+import CartContent from '@/features/cart/components/cart-content';
 
 export default function CartPage() {
+  const navigate = useNavigate();
   return (
     <>
-      <Header back={true} />
-      <main className='flex flex-col '>
-        <CartTitle />
-        <CartList />
-        <CartSummary />
-      </main>
+      <Header back={true} onBackClick={() => navigate(-1)} />
+      <CartContent />
     </>
   );
 }
