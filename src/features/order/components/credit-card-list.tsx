@@ -3,9 +3,22 @@ import { useCardList } from '../hooks/use-card-list';
 import CreditCardAddButton from './credit-card-add-button';
 import CreditCardItem from './credit-card-item';
 import { Button } from '@/components/ui/button';
+import usePayment from '../hooks/use-payment';
 
-export default function CreditCardList() {
+type CreditCardListProps = {
+  onPaymentSuccess?: () => void;
+};
+
+export default function CreditCardList({
+  onPaymentSuccess,
+}: CreditCardListProps) {
   const { cards, isLoading, isEmpty } = useCardList();
+  const { processPayment } = usePayment();
+
+  const handlePayment = () => {
+    onPaymentSuccess?.();
+    processPayment();
+  };
 
   if (isLoading) return <Loading />;
   return (
@@ -18,6 +31,7 @@ export default function CreditCardList() {
               <li key={card.id} className='flex flex-col items-center gap-3'>
                 <CreditCardItem {...card} />
                 <Button
+                  onClick={handlePayment}
                   aria-label={`끝자리 ${card.cardNumber.slice(-4)} 카드로 결제하기`}
                   className='bg-point text-xs font-bold hover:bg-point/80 focus:bg-point/80'
                   variant='pill'
