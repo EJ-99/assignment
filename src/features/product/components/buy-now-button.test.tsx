@@ -6,7 +6,7 @@ import { MOCK_PRODUCT, renderWithRouter } from '@/tests/test-helper';
 const mockNavigate = vi.fn();
 const mockSetOrder = vi.fn();
 
-vi.mock('react-router-dom', async (importOriginal) => {
+vi.mock('react-router', async (importOriginal) => {
   const actual = (await importOriginal()) as any;
   return {
     ...actual,
