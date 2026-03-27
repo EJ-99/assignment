@@ -16,9 +16,7 @@ export async function getProduct(id: string): Promise<getProductResponse> {
 
     const recommendations = MOCK_PRODUCTS.filter(
       (p) => p.brand === product.brand && p.id !== id,
-    )
-      .sort(() => Math.random() - 0.5)
-      .slice(0, 3);
+    ).sort(() => Math.random() - 0.5);
 
     setTimeout(() => {
       resolve({
