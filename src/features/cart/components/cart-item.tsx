@@ -1,6 +1,6 @@
-import { Minus, Plus } from 'lucide-react';
 import type { CartItem } from '../types';
 import { useCartStore } from '../store/cart-store';
+import QuantityCounter from '@/components/ui/quantity-counter';
 
 type Props = {
   cartItem: CartItem;
@@ -33,21 +33,11 @@ export default function CartItem({ cartItem }: Props) {
             {cartItem.price.toLocaleString()}원
           </p>
         </div>
-        <div className='flex gap-4 items-center'>
-          <button
-            onClick={handleDecrease}
-            className='bg-gray-200 p-0.5 rounded-full'
-          >
-            <Minus size={20} />
-          </button>
-          <p className='text-sm font-semibold'>{cartItem.quantity}</p>
-          <button
-            onClick={() => updateQuantity(cartItem.id, cartItem.quantity + 1)}
-            className='bg-gray-200 p-0.5 rounded-full'
-          >
-            <Plus size={20} />
-          </button>
-        </div>
+        <QuantityCounter
+          onDecrease={handleDecrease}
+          onIncrease={() => updateQuantity(cartItem.id, cartItem.quantity + 1)}
+          quantity={cartItem.quantity}
+        />
       </div>
     </div>
   );

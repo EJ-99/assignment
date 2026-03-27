@@ -1,6 +1,7 @@
 import MobileContainer from '@/components/layout/mobile-container';
 import RootLayout from '@/components/layout/root_layout';
 import Loading from '@/components/loading';
+import NotFound from '@/components/not-found';
 import OrderGuard from '@/features/order/components/order-guard';
 import { createBrowserRouter } from 'react-router-dom';
 
@@ -8,6 +9,11 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <RootLayout />,
+    errorElement: (
+      <MobileContainer>
+        <NotFound />
+      </MobileContainer>
+    ),
     hydrateFallbackElement: (
       <MobileContainer>
         <Loading />
