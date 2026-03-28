@@ -1,5 +1,5 @@
 import { ArrowLeft, Handbag } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useCart } from '@/features/cart/hooks/use-cart';
 
 type HeaderProps = {

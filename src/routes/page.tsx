@@ -2,9 +2,22 @@ import Header from '@/components/layout/header';
 import Loading from '@/components/loading';
 import ProductList from '@/features/product/components/product-list';
 import { useProductList } from '@/features/product/hooks/use-product-list';
+import { useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router';
 
 export default function ProductListPage() {
   const { products, totalCount, isLoading } = useProductList();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  useEffect(() => {
+    const error = searchParams.get('error');
+
+    if (error === 'no-order') {
+      alert('주문 정보가 없습니다.');
+      navigate('/', { replace: true });
+    }
+  }, [searchParams, navigate]);
 
   return (
     <>

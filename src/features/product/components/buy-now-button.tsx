@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { useOrderStore } from '@/features/order/store/order-store';
 import type { Product } from '../types';

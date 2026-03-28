@@ -1,10 +1,19 @@
 import { render } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router';
 import type { Product } from '@/features/product/types';
 import type { Card } from '@/features/order/types';
 
-export const renderWithRouter = (ui: React.ReactElement) => {
-  return render(<MemoryRouter>{ui}</MemoryRouter>);
+export const renderWithRouter = (
+  ui: React.ReactElement,
+  { route = '/', path = '/' } = {},
+) => {
+  return render(
+    <MemoryRouter initialEntries={[route]}>
+      <Routes>
+        <Route path={path} element={ui} />
+      </Routes>
+    </MemoryRouter>,
+  );
 };
 
 export const MOCK_PRODUCT: Product = {
